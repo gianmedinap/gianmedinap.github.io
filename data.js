@@ -196,7 +196,7 @@ window.PORTFOLIO_DATA = {
         en: "Public deployment on Vercel (private GitHub repository)",
         es: "Despliegue público en Vercel (repositorio privado en GitHub)"
       },
-      url: "https://asistenciasinnovacionpublica-2q588r641-gianmedinap.vercel.app/"
+      url: "https://asistenciasinnovacionpublica.vercel.app/"
     },
     {
       id: "vulnerabilidad-socioambiental-peru",
