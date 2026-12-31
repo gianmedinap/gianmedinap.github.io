@@ -1,7 +1,5 @@
 /* ==========================================================================
    Portfolio Content Data — Gian Medina Palpa
-   Edit this single file to add your remaining 3 publications, email, ORCID,
-   or future data science projects.
    ========================================================================== */
 
 window.PORTFOLIO_DATA = {
@@ -9,17 +7,14 @@ window.PORTFOLIO_DATA = {
     brand: "Gian Medina Palpa",
     firstName: "Gian",
     lastName: "Medina Palpa",
-    location: "Peru",
+    location: "Perú",
     linkedin: "https://www.linkedin.com/in/gianmedinapalpa/",
     linkedinLabel: "linkedin.com/in/gianmedinapalpa",
     github: "https://github.com/gianmedinap/",
     githubLabel: "github.com/gianmedinap",
     // Optional: fill these in whenever ready (leave "" to hide automatically)
     email: "",
-    orcid: "",
-    googleScholar: "",
-    ctiVitae: "",
-    showPrototypeNote: true
+    orcid: ""
   },
 
   ui: {
@@ -31,45 +26,37 @@ window.PORTFOLIO_DATA = {
         contact: "Contact"
       },
       home: {
-        eyebrow: "SOCIOLOGIST · RESEARCH & DATA SCIENCE · PERU",
-        lead: "Researcher and data science practitioner. I study public innovation, socio-environmental vulnerability, disability, and social policy in Peru.",
-        bio: "I combine mixed-methods academic research, spatial analysis, and interactive dashboards to translate administrative and territorial datasets into actionable public evidence.",
+        eyebrow: "SOCIOLOGIST – PERU",
+        description: [
+          "Sociology professional with experience in research and generating evidence for informed decision-making. Interested in public policy, public innovation, disability studies, and governance.",
+          "Researcher and data science specialist. I study public innovation, socio-environmental vulnerability, disability, and social policy in Peru."
+        ],
+        keywordsLabel: "AREAS OF INTEREST",
+        keywords: [
+          "Public Policy",
+          "Public Innovation",
+          "Disability Studies",
+          "Governance",
+          "Data Science",
+          "Socio-environmental Vulnerability",
+          "Social Policy",
+          "Social Research"
+        ],
         ctaPrimary: "See research →",
-        ctaSecondary: "Data & Code",
-        stripRole: "RESEARCH & DATA SCIENCE",
-        stripLocation: "PERU",
-        stripTopics: "PUBLIC INNOVATION / SOCIO-ENVIRONMENTAL VULNERABILITY / SOCIAL POLICY & RIGHTS",
-        publishedLabel: "PUBLISHED & DATA IN",
-        highlightsKicker: "SELECTED WORK",
-        highlightsMore: "Explore all dashboards →"
+        ctaSecondary: "Data & Code"
       },
       research: {
         title: "Research",
-        subtitle: "Peer-reviewed academic publications and empirical studies on social policy, disability, and institutional dynamics in Peru.",
         filterAll: "All",
-        filterArticle: "Journal Articles",
-        methodologyLabel: "METHODOLOGY",
-        corpusLabel: "CORPUS / PERIOD",
-        venueLabel: "PUBLICATION",
-        doiLabel: "DOI",
-        citeBtn: "Cite (APA / BibTeX)",
-        readArticle: "Read article →",
-        openDoi: "DOI ↗",
-        copyBtn: "Copy citation",
-        copiedBtn: "Copied ✓",
-        prototypeNote: "Prototype showing 1 of 4 academic publications. Add the remaining 3 entries in data.js and set showPrototypeNote: false when ready."
+        approachLabel: "APPROACH",
+        openLink: "View document →"
       },
       dataCode: {
         title: "Data & Code",
         subtitle: "Interactive public dashboards and territorial vulnerability indices built with official administrative and satellite datasets.",
         dataLabel: "DATA",
-        scopeLabel: "MODULES",
-        frameworksLabel: "FRAMEWORKS",
-        dimensionsLabel: "DIMENSIONS",
-        accessLabel: "SOURCE",
-        methodBtn: "Full methodological note",
-        openApp: "Open the app →",
-        privateBadge: "PRIVATE REPO · LIVE"
+        accessLabel: "ACCESS",
+        openApp: "Open dashboard →"
       },
       contact: {
         title: "Contact",
@@ -79,7 +66,7 @@ window.PORTFOLIO_DATA = {
         emailPlaceholder: "Add your email in data.js"
       },
       footer: {
-        rights: "Gian Medina Palpa · Research & Data Science"
+        rights: "Gian Medina Palpa"
       }
     },
 
@@ -91,45 +78,37 @@ window.PORTFOLIO_DATA = {
         contact: "Contacto"
       },
       home: {
-        eyebrow: "SOCIÓLOGO · INVESTIGACIÓN Y CIENCIA DE DATOS · PERÚ",
-        lead: "Investigador y especialista en ciencia de datos. Estudio innovación pública, vulnerabilidad socioambiental, discapacidad y políticas sociales en el Perú.",
-        bio: "Combino investigación académica de enfoque mixto, análisis espacial y tableros interactivos para convertir registros administrativos y datos territoriales en evidencia pública.",
+        eyebrow: "SOCIÓLOGO – PERÚ",
+        description: [
+          "Profesional en sociología con experiencia en investigación y generación de evidencia para tomar decisiones informadas. Con interés en políticas públicas, innovación pública, estudios de la discapacidad y gobernanza.",
+          "Investigador y especialista en ciencia de datos. Estudio innovación pública, vulnerabilidad socioambiental, discapacidad y políticas sociales en el Perú."
+        ],
+        keywordsLabel: "TEMAS DE INTERÉS",
+        keywords: [
+          "Políticas públicas",
+          "Innovación pública",
+          "Estudios de la discapacidad",
+          "Gobernanza",
+          "Ciencia de datos",
+          "Vulnerabilidad socioambiental",
+          "Políticas sociales",
+          "Investigación social"
+        ],
         ctaPrimary: "Ver investigación →",
-        ctaSecondary: "Datos y Código",
-        stripRole: "INVESTIGACIÓN Y CIENCIA DE DATOS",
-        stripLocation: "PERÚ",
-        stripTopics: "INNOVACIÓN PÚBLICA / VULNERABILIDAD SOCIOAMBIENTAL / POLÍTICAS SOCIALES Y DERECHOS",
-        publishedLabel: "PUBLICACIONES Y DATOS EN",
-        highlightsKicker: "TRABAJO DESTACADO",
-        highlightsMore: "Explorar tableros →"
+        ctaSecondary: "Datos y Código"
       },
       research: {
         title: "Investigación",
-        subtitle: "Publicaciones académicas arbitradas y estudios empíricos sobre políticas sociales, discapacidad y dinámicas institucionales en el Perú.",
         filterAll: "Todas",
-        filterArticle: "Artículos arbitrados",
-        methodologyLabel: "METODOLOGÍA",
-        corpusLabel: "CORPUS / PERIODO",
-        venueLabel: "PUBLICACIÓN",
-        doiLabel: "DOI",
-        citeBtn: "Citar (APA / BibTeX)",
-        readArticle: "Leer artículo →",
-        openDoi: "DOI ↗",
-        copyBtn: "Copiar cita",
-        copiedBtn: "Copiado ✓",
-        prototypeNote: "Prototipo con 1 de 4 publicaciones académicas. Agrega las 3 restantes en data.js y cambia showPrototypeNote a false cuando esté listo."
+        approachLabel: "ENFOQUE",
+        openLink: "Ver documento →"
       },
       dataCode: {
         title: "Datos y Código",
         subtitle: "Tableros interactivos y sistemas de indicadores construidos con registros administrativos y monitoreo satelital oficial.",
         dataLabel: "DATOS",
-        scopeLabel: "MÓDULOS",
-        frameworksLabel: "MARCOS",
-        dimensionsLabel: "DIMENSIONES",
-        accessLabel: "REPOSITORIO",
-        methodBtn: "Nota metodológica completa",
-        openApp: "Abrir tablero →",
-        privateBadge: "REPO PRIVADO · EN VIVO"
+        accessLabel: "ACCESO",
+        openApp: "Abrir tablero →"
       },
       contact: {
         title: "Contacto",
@@ -139,59 +118,88 @@ window.PORTFOLIO_DATA = {
         emailPlaceholder: "Agrega tu correo en data.js"
       },
       footer: {
-        rights: "Gian Medina Palpa · Investigación y Ciencia de Datos"
+        rights: "Gian Medina Palpa"
       }
     }
   },
 
-  publishedStrip: [
-    "Contratexto · Universidad de Lima",
-    "PCM · Secretaría de Gestión Pública",
-    "Geobosques · SERNANP · MINCUL"
-  ],
-
   publications: [
+    {
+      id: "costos-discapacidad-2025",
+      year: "2025",
+      type: {
+        en: "Working Paper",
+        es: "Documento de trabajo"
+      },
+      title: "Costos asociados a la discapacidad en los hogares del Perú: un enfoque mixto.",
+      authorsHtml: "Luzmarí Vargas Fung, <strong>Gian Marcos Medina Palpa</strong>, Bruce Lino Valladares Donayre",
+      summary: {
+        en: "This study aims to estimate and identify the costs associated with disability in Peruvian households using a mixed-methods approach. Specifically, it evaluates disability-related costs by area of residence and monetary poverty status, identifies the main expenditure categories reported by households with members with disabilities, explores their lived experiences regarding these costs, and analyzes the strategies households use to cope with them.",
+        es: "La presente investigación tiene por objetivo principal estimar e identificar los costos asociados a la discapacidad en los hogares del Perú, desde un enfoque mixto. Para lograrlo, los objetivos específicos planteados fueron los siguientes: i) evaluar los costos asociados a la discapacidad, de acuerdo con el ámbito de residencia del hogar; ii) estimar los costos asociados a la discapacidad, según condición de pobreza monetaria del hogar; iii) identificar los rubros donde aparecen los costos asociados a la discapacidad reportados por hogares con miembros con discapacidad; iv) explorar las experiencias de vida de hogares con miembros con discapacidad, en relación con sus costos asociados; y v) analizar las estrategias de los hogares con miembros con discapacidad para enfrentar esos costos."
+      },
+      approach: {
+        en: "Quantitative – Qualitative (Mixed)",
+        es: "Cuantitativa – Cualitativa (Mixta)"
+      },
+      url: "https://www.gob.pe/es/i/6459651"
+    },
+    {
+      id: "amor-masculinidades-2024",
+      year: "2024",
+      type: {
+        en: "Bachelor's Thesis",
+        es: "Tesis de licenciatura"
+      },
+      title: "El amor después del amor: una aproximación a las masculinidades de jóvenes hombres de clase media de Huancayo",
+      authorsHtml: "<strong>Gian Marcos Medina Palpa</strong>",
+      summary: {
+        en: "Understanding what it means to be a man still exhibits a gap regarding historically feminized spaces such as emotions. This study aimed to examine the role of love in the construction of masculinities among young middle-class men in Huancayo.",
+        es: "La comprensión de ser hombre, presenta un vacío desde espacios históricamente feminizados, como las emociones. Esta investigación tuvo por objetivo conocer el aporte del amor en la construcción de masculinidades en jóvenes hombres de clase media de Huancayo."
+      },
+      approach: {
+        en: "Qualitative",
+        es: "Cualitativo"
+      },
+      url: "https://repositorio.uncp.edu.pe/server/api/core/bitstreams/b790edce-1011-41c3-9176-fe22e522e907/content"
+    },
     {
       id: "contratexto-2023-discapacidad",
       year: "2023",
-      category: "article",
       type: {
         en: "Peer-Reviewed Article",
         es: "Artículo arbitrado"
       },
-      venueShort: "Contratexto · N.º 40",
-      openAccess: true,
       title: "Representación de las personas con discapacidad en el Perú en las noticias de medios digitales periodísticos en el contexto del COVID-19",
-      authorsHtml: "<strong>Medina Palpa, G.</strong>, Escalante, J., Ramos Obregón, V., Saravia Yupanqui, M. G., &amp; Chávez Reto, D. A.",
-      venueFull: "Contratexto, 040, 149–170 · Universidad de Lima",
+      authorsHtml: "<strong>Gian Marcos Medina Palpa</strong>, Juan Escalante, Valquiria Ramos Obregón, Michael Germán Saravia Yupanqui, Dante Abad Chávez Reto",
       summary: {
         en: "This study analyzed how disability was represented in Peru's three most-read digital news outlets (El Comercio, La República, and Trome) between March 2020 and June 2022, using a mixed-methods approach.",
         es: "Esta investigación analizó la forma en que se representó la discapacidad en los tres medios digitales periodísticos más leídos en el Perú (El Comercio, La República y Trome) entre marzo de 2020 y junio de 2022. Para ello, se empleó un enfoque mixto."
       },
-      methodology: {
-        en: "Qualitative – Quantitative (Mixed Methods)",
-        es: "Cualitativa - cuantitativa (Mixta)"
+      approach: {
+        en: "Qualitative – Quantitative (Mixed)",
+        es: "Cualitativa – Cuantitativa (Mixta)"
       },
-      corpus: {
-        en: "El Comercio, La República & Trome · March 2020 – June 2022",
-        es: "El Comercio, La República y Trome · Marzo 2020 – Junio 2022"
+      url: "https://revistas.ulima.edu.pe/index.php/contratexto/article/view/6366"
+    },
+    {
+      id: "conadis-2023-representacion",
+      year: "2023",
+      type: {
+        en: "Working Paper",
+        es: "Documento de trabajo"
       },
-      doi: "10.26439/contratexto2023.n40.6366",
-      doiUrl: "https://doi.org/10.26439/contratexto2023.n40.6366",
-      articleUrl: "https://revistas.ulima.edu.pe/index.php/contratexto/article/view/6366",
-      apa: "Medina Palpa, G., Escalante, J., Ramos Obregón, V., Saravia Yupanqui, M. G., & Chávez Reto, D. A. (2023). Representación de las personas con discapacidad en el Perú en las noticias de medios digitales periodísticos en el contexto del COVID-19. Contratexto, 040, 149-170. https://doi.org/10.26439/contratexto2023.n40.6366",
-      bibtex: `@article{medinapalpa2023discapacidad,
-  author  = {Medina Palpa, Gian and Escalante, Juan and Ramos Obreg{\\'o}n, Valquiria and Saravia Yupanqui, Michael Germ{\\'a}n and Ch{\\'a}vez Reto, Dante Abad},
-  title   = {Representaci{\\'o}n de las personas con discapacidad en el Per{\\'u} en las noticias de medios digitales period{\\'i}sticos en el contexto del COVID-19},
-  journal = {Contratexto},
-  number  = {40},
-  pages   = {149--170},
-  year    = {2023},
-  doi     = {10.26439/contratexto2023.n40.6366},
-  url     = {https://revistas.ulima.edu.pe/index.php/contratexto/article/view/6366}
-}`
+      title: "Representación de las personas con discapacidad en las noticias de los medios digitales periodísticos en el contexto del Covid-19 en el Perú",
+      authorsHtml: "<strong>Gian Marcos Medina Palpa</strong>, Juan Escalante, Valquiria Ramos Obregón, Michael Germán Saravia Yupanqui, Dante Abad Chávez Reto",
+      summary: {
+        en: "This study evaluates the representation of persons with disabilities in Peru through digital news coverage in the context of COVID-19. Grounded in a rigorous literature review, it proposes four discourses representing persons with disabilities as: (a) dangerous to society, (b) objects of charity, (c) capable of integrating positively into society, and (d) a burden on society.",
+        es: "El presente estudio propone evaluar la representación de las personas con discapacidad en el Perú a través de las noticias de los medios digitales periodísticos en el contexto del COVID-19. Para lo cual, en base a una rigurosa revisión de literatura, se propone cuatro discursos que representan a las personas con discapacidad de la siguiente manera: (a) peligrosas para la sociedad, (b) sujetos de caridad, (c) capaces de integrarse positivamente en la sociedad, y (d) carga para la sociedad."
+      },
+      approach: {
+        en: "Qualitative – Quantitative (Mixed)",
+        es: "Cualitativo – Cuantitativo (Mixto)"
+      },
+      url: "https://www.gob.pe/es/i/4109491"
     }
-    // Add your next 3 academic publications here following the exact same structure!
   ],
 
   dashboards: [
@@ -200,42 +208,25 @@ window.PORTFOLIO_DATA = {
       image: "assets/img/dashboard-innovacion-publica.png",
       imageAlt: "Dashboard de Innovación Pública — Secretaría de Gestión Pública (PCM)",
       kicker: {
-        en: "WEB APP · PUBLIC ADMINISTRATION",
-        es: "TABLERO WEB · GESTIÓN PÚBLICA"
+        en: "PUBLIC MANAGEMENT",
+        es: "GESTIÓN PÚBLICA"
       },
       title: {
         en: "Innovación Pública: Monitoring Public-Sector Innovation (PCM)",
         es: "Innovación Pública: monitoreo de gestión estatal (PCM)"
       },
       summary: {
-        en: "Interactive monitoring platform consolidating technical assistance (4,389 participants across 227 public entities), user satisfaction (91%), and institutional public innovation portfolios (PIIP: 143 reporting entities, 110 implementing) under Peru's Technical Standard for Public Innovation Management.",
-        es: "Plataforma interactiva que consolida los registros de asistencia técnica (4,389 participantes en 227 entidades), satisfacción del servicio (91%) y el Portafolio Institucional de Innovación Pública (PIIP: 143 entidades que reportaron y 110 que implementaron) en el marco de la Norma Técnica de Innovación Pública."
+        en: "Interactive platform consolidating technical assistance records and the Institutional Public Innovation Portfolio, within the framework of the implementation of the Technical Standard on the same subject.",
+        es: "Plataforma interactiva que consolida los registros de asistencia técnica y del Portafolio Institucional de Innovación Pública, en el marco de la implementación de la Norma Técnica en la misma materia."
       },
-      specs: [
-        {
-          key: { en: "DATA", es: "DATOS" },
-          val: {
-            en: "Administrative records — Secretaría de Gestión Pública (SGP), Presidencia del Consejo de Ministros (PCM)",
-            es: "Registros administrativos de la Secretaría de Gestión Pública (SGP) — Presidencia del Consejo de Ministros (PCM)"
-          }
-        },
-        {
-          key: { en: "MODULES", es: "MÓDULOS" },
-          val: {
-            en: "Technical Assistance · Satisfaction Survey (AT) · Institutional Portfolio (PIIP)",
-            es: "Asistencia técnica · Satisfacción AT · Portafolio Institucional (PIIP)"
-          }
-        },
-        {
-          key: { en: "ACCESS", es: "ACCESO" },
-          val: {
-            en: "Public deployment on Vercel (private GitHub repository)",
-            es: "Despliegue público en Vercel (repositorio privado en GitHub)"
-          }
-        }
-      ],
-      methodNote: null,
-      barPath: "vercel / asistenciasinnovacionpublica",
+      data: {
+        en: "Administrative records of the Secretariat of Public Management (SGP) — PCM and National Open Data Platform (Plataforma Nacional de Datos Abiertos)",
+        es: "Registros administrativos de la Secretaría de Gestión Pública (SGP) — PCM y Plataforma Nacional de Datos Abiertos"
+      },
+      access: {
+        en: "Public deployment on Vercel (private GitHub repository)",
+        es: "Despliegue público en Vercel (repositorio privado en GitHub)"
+      },
       url: "https://asistenciasinnovacionpublica-2q588r641-gianmedinap.vercel.app/"
     },
     {
@@ -243,8 +234,8 @@ window.PORTFOLIO_DATA = {
       image: "assets/img/dashboard-vulnerabilidad-socioambiental.png",
       imageAlt: "Índice de Vulnerabilidad Socioambiental del Perú — Estado ecológico simbólico del territorio",
       kicker: {
-        en: "SPATIAL INDEX · SOCIO-ENVIRONMENTAL",
-        es: "ÍNDICE ESPACIAL · SOCIOAMBIENTAL"
+        en: "SOCIO-ENVIRONMENTAL",
+        es: "SOCIOAMBIENTAL"
       },
       title: {
         en: "Socio-Environmental Vulnerability Index of Peru (2001–2025)",
@@ -254,34 +245,14 @@ window.PORTFOLIO_DATA = {
         en: "Consolidates 25 years of satellite forest monitoring, wildfire records, protected natural areas, and indigenous territorial rights into a 5-dimension Socio-Environmental Vulnerability Index across Peru.",
         es: "Consolida 25 años de monitoreo satelital de bosques, incendios forestales, áreas naturales protegidas y derechos territoriales indígenas en un Índice de vulnerabilidad socioambiental de 5 dimensiones para el Perú."
       },
-      specs: [
-        {
-          key: { en: "DIMENSIONS", es: "DIMENSIONES" },
-          val: {
-            en: "Deforestation · Wildfires · Remaining primary forest · Indigenous presence · Institutional & tenure vulnerability",
-            es: "Deforestación · Incendios forestales · Bosque primario remanente · Presencia indígena · Vulnerabilidad institucional y de tenencia"
-          }
-        },
-        {
-          key: { en: "DATA", es: "DATOS" },
-          val: {
-            en: "Geobosques (2001–2025) · Global Forest Watch · SERNANP · MINCUL (BDPI & PIACI Reserves)",
-            es: "Geobosques (2001–2025) · Global Forest Watch · SERNANP · MINCUL (BDPI y Reservas PIACI)"
-          }
-        },
-        {
-          key: { en: "FRAMEWORKS", es: "MARCOS" },
-          val: {
-            en: "IPCC AR6 · UNESCO CVI / LINKS · CENEPRED",
-            es: "IPCC AR6 · UNESCO CVI / LINKS · CENEPRED"
-          }
-        }
-      ],
-      methodNote: {
-        en: "This visualization consolidates 25 years of satellite forest monitoring (Geobosques 2001–2025), wildfires (Global Forest Watch), protected natural areas (SERNANP), and indigenous territorial rights (MINCUL — BDPI and PIACI Reserves) into a 5-dimension Socio-Environmental Vulnerability Index: deforestation, wildfires, remaining primary forest, indigenous presence, and institutional and tenure vulnerability. Its design is grounded in evidence and methodological frameworks from the Intergovernmental Panel on Climate Change Sixth Assessment Report (IPCC AR6), UNESCO's Climate Vulnerability Index and Local and Indigenous Knowledge Systems programme (UNESCO CVI / LINKS), and Peru's National Center for Disaster Risk Estimation, Prevention and Reduction (CENEPRED).",
-        es: "Esta visualización consolida 25 años de monitoreo satelital de bosques (Geobosques 2001–2025), incendios forestales (Global Forest Watch), áreas naturales protegidas (SERNANP) y derechos territoriales indígenas (MINCUL — BDPI y Reservas PIACI) en un Índice de vulnerabilidad socioambiental de 5 dimensiones: deforestación, incendios forestales, bosque primario remanente, presencia indígena y vulnerabilidad institucional y de tenencia. Su construcción se fundamenta en evidencia y marcos metodológicos del Grupo Intergubernamental de Expertos sobre el Cambio Climático — Sexto Informe de Evaluación (IPCC AR6), el Índice de Vulnerabilidad Climática y el programa Sistemas de Conocimiento Local e Indígena de la Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura (UNESCO CVI / LINKS), y el Centro Nacional de Estimación, Prevención y Reducción del Riesgo de Desastres del Perú (CENEPRED)."
+      data: {
+        en: "Geobosques (2001–2025) · Global Forest Watch · SERNANP · MINCUL (BDPI & PIACI Reserves)",
+        es: "Geobosques (2001–2025) · Global Forest Watch · SERNANP · MINCUL (BDPI y Reservas PIACI)"
       },
-      barPath: "vercel / vulnerabilidad-socioambiental-peru",
+      access: {
+        en: "Public deployment on Vercel (private GitHub repository)",
+        es: "Despliegue público en Vercel (repositorio privado en GitHub)"
+      },
       url: "https://vulnerabilidad-socioambiental-peru.vercel.app/"
     }
   ]

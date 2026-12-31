@@ -9,10 +9,15 @@
   const STORAGE_KEY = "gmp_portfolio_lang";
   const page = document.body.dataset.page || "home";
 
+  const ICONS = {
+    linkedin: `<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
+    github: `<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`
+  };
+
   function getLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "es") return saved;
-    return "en";
+    return "es";
   }
 
   function setLang(lang) {
@@ -80,8 +85,14 @@
       <div class="container footer-inner">
         <span>© ${year} ${DATA.ui[lang].footer.rights}</span>
         <div class="footer-links">
-          <a href="${DATA.profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-          <a href="${DATA.profile.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="social-link" href="${DATA.profile.linkedin}" target="_blank" rel="noopener noreferrer">
+            ${ICONS.linkedin}
+            <span>LinkedIn ↗</span>
+          </a>
+          <a class="social-link" href="${DATA.profile.github}" target="_blank" rel="noopener noreferrer">
+            ${ICONS.github}
+            <span>GitHub ↗</span>
+          </a>
         </div>
       </div>
     `;
@@ -91,9 +102,6 @@
     const mount = document.getElementById("page-content");
     if (!mount) return;
     const t = DATA.ui[lang].home;
-    const pub = DATA.publications[0];
-    const dash1 = DATA.dashboards[0];
-    const dash2 = DATA.dashboards[1];
 
     mount.innerHTML = `
       <section class="hero">
@@ -105,80 +113,25 @@
           </h1>
 
           <div class="hero-columns">
-            <p class="hero-lead">${t.lead}</p>
-            <div>
-              <p class="hero-bio">${t.bio}</p>
+            <div class="hero-description">
+              ${t.description
+                .map(
+                  (paragraph, index) =>
+                    `<p class="${index === 0 ? "hero-lead" : "hero-sublead"}">${paragraph}</p>`
+                )
+                .join("")}
+            </div>
+
+            <div class="hero-side">
+              <p class="keywords-label">${t.keywordsLabel}</p>
+              <div class="keyword-boxes">
+                ${t.keywords.map((kw) => `<span class="keyword-box">${kw}</span>`).join("")}
+              </div>
               <div class="btn-row">
                 <a class="pill-btn pill-btn--primary" href="research.html">${t.ctaPrimary}</a>
                 <a class="pill-btn pill-btn--outline" href="data-code.html">${t.ctaSecondary}</a>
               </div>
             </div>
-          </div>
-
-          <div class="meta-strip">
-            <span><strong>${t.stripRole}</strong></span>
-            <span>${t.stripLocation}</span>
-            <span>${t.stripTopics}</span>
-          </div>
-
-          <div class="published-strip">
-            <span class="published-label">${t.publishedLabel}</span>
-            <div class="published-items">
-              ${DATA.publishedStrip
-                .map((item, idx) =>
-                  idx === 0
-                    ? `<span>${item}</span>`
-                    : `<span class="published-sep">*</span><span>${item}</span>`
-                )
-                .join("")}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="home-highlights">
-        <div class="container">
-          <div class="section-kicker-row">
-            <p class="section-kicker">${t.highlightsKicker}</p>
-            <a class="inline-link" href="data-code.html">${t.highlightsMore}</a>
-          </div>
-
-          <div class="highlights-grid">
-            <a class="highlight-box" href="research.html">
-              <div>
-                <span class="highlight-tag">${pub.year} · ${pub.type[lang]}</span>
-                <h2 class="highlight-title">${pub.title}</h2>
-                <p class="highlight-desc">${pub.summary[lang]}</p>
-              </div>
-              <div class="highlight-action">
-                <span>${pub.venueShort}</span>
-                <span>→</span>
-              </div>
-            </a>
-
-            <a class="highlight-box" href="${dash1.url}" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="highlight-tag">${dash1.kicker[lang]}</span>
-                <h2 class="highlight-title">${dash1.title[lang]}</h2>
-                <p class="highlight-desc">${dash1.summary[lang]}</p>
-              </div>
-              <div class="highlight-action">
-                <span>Vercel App</span>
-                <span>↗</span>
-              </div>
-            </a>
-
-            <a class="highlight-box" href="${dash2.url}" target="_blank" rel="noopener noreferrer">
-              <div>
-                <span class="highlight-tag">${dash2.kicker[lang]}</span>
-                <h2 class="highlight-title">${dash2.title[lang]}</h2>
-                <p class="highlight-desc">${dash2.summary[lang]}</p>
-              </div>
-              <div class="highlight-action">
-                <span>Vercel App</span>
-                <span>↗</span>
-              </div>
-            </a>
           </div>
         </div>
       </section>
@@ -189,22 +142,12 @@
     const mount = document.getElementById("page-content");
     if (!mount) return;
     const t = DATA.ui[lang].research;
-    const p = DATA.profile;
-
-    const scholarLinks = [
-      p.orcid ? { label: "ORCID ↗", url: p.orcid } : null,
-      p.googleScholar ? { label: "Google Scholar ↗", url: p.googleScholar } : null,
-      p.ctiVitae ? { label: "CTI Vitae ↗", url: p.ctiVitae } : null,
-      { label: "LinkedIn ↗", url: p.linkedin },
-      { label: "GitHub ↗", url: p.github }
-    ].filter(Boolean);
 
     mount.innerHTML = `
       <section class="page-header">
         <div class="container">
           <div class="page-title-row">
             <h1 class="page-title">${t.title}</h1>
-            <p class="page-subtitle">${t.subtitle}</p>
           </div>
         </div>
       </section>
@@ -213,14 +156,8 @@
         <hr class="rule-strong" />
 
         <div class="research-toolbar">
-          <div class="filter-group" role="tablist" aria-label="Publication filters">
-            <button type="button" class="filter-pill is-active" data-filter="all">${t.filterAll} (${DATA.publications.length})</button>
-            <button type="button" class="filter-pill" data-filter="article">${t.filterArticle} (${DATA.publications.filter((x) => x.category === "article").length})</button>
-          </div>
-          <div class="scholar-links">
-            ${scholarLinks
-              .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`)
-              .join("")}
+          <div class="filter-group">
+            <span class="filter-pill is-active">${t.filterAll} (${DATA.publications.length})</span>
           </div>
         </div>
 
@@ -228,57 +165,28 @@
           ${DATA.publications
             .map(
               (pub) => `
-              <article class="paper-entry" data-category="${pub.category}">
+              <article class="paper-entry">
                 <aside class="paper-rail">
                   <div class="paper-year">${pub.year}</div>
                   <span class="paper-type">${pub.type[lang]}</span>
-                  <span class="paper-venue-short">${pub.venueShort}</span>
-                  ${pub.openAccess ? '<span class="paper-badge-oa">Open Access · DOI</span>' : ""}
                 </aside>
 
                 <div class="paper-main">
                   <h2 class="paper-title">
-                    <a href="${pub.articleUrl}" target="_blank" rel="noopener noreferrer">${pub.title}</a>
+                    <a href="${pub.url}" target="_blank" rel="noopener noreferrer">${pub.title}</a>
                   </h2>
-                  <p class="paper-authors">${pub.authorsHtml} (${pub.year}). <em>${pub.venueFull}</em>.</p>
+                  <p class="paper-authors">${pub.authorsHtml}</p>
                   <p class="paper-summary">${pub.summary[lang]}</p>
 
                   <div class="spec-table">
                     <div class="spec-row">
-                      <span class="spec-key">${t.methodologyLabel}</span>
-                      <span class="spec-val">${pub.methodology[lang]}</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-key">${t.corpusLabel}</span>
-                      <span class="spec-val">${pub.corpus[lang]}</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-key">${t.venueLabel}</span>
-                      <span class="spec-val">${pub.venueFull}</span>
-                    </div>
-                    <div class="spec-row">
-                      <span class="spec-key">${t.doiLabel}</span>
-                      <span class="spec-val"><a href="${pub.doiUrl}" target="_blank" rel="noopener noreferrer">${pub.doi}</a></span>
+                      <span class="spec-key">${t.approachLabel}</span>
+                      <span class="spec-val">${pub.approach[lang]}</span>
                     </div>
                   </div>
 
                   <div class="paper-actions">
-                    <button type="button" class="action-toggle" data-cite-toggle="${pub.id}" aria-expanded="false">
-                      ${t.citeBtn} ▾
-                    </button>
-                    <a class="action-link" href="${pub.articleUrl}" target="_blank" rel="noopener noreferrer">${t.readArticle}</a>
-                    <a class="action-link" href="${pub.doiUrl}" target="_blank" rel="noopener noreferrer">${t.openDoi}</a>
-                  </div>
-
-                  <div class="drawer" id="cite-drawer-${pub.id}" hidden>
-                    <div class="cite-tabs">
-                      <div class="cite-tab-btns">
-                        <button type="button" class="cite-tab is-active" data-cite-format="apa" data-pub="${pub.id}">APA 7th</button>
-                        <button type="button" class="cite-tab" data-cite-format="bibtex" data-pub="${pub.id}">BibTeX</button>
-                      </div>
-                      <button type="button" class="copy-btn" data-copy-pub="${pub.id}">${t.copyBtn}</button>
-                    </div>
-                    <pre class="cite-box" id="cite-box-${pub.id}"></pre>
+                    <a class="action-link" href="${pub.url}" target="_blank" rel="noopener noreferrer">${t.openLink}</a>
                   </div>
                 </div>
               </article>
@@ -286,91 +194,8 @@
             )
             .join("")}
         </div>
-
-        ${
-          DATA.profile.showPrototypeNote
-            ? `<div class="prototype-note">
-                <p>${t.prototypeNote}</p>
-                <a class="inline-link" href="data-code.html">${DATA.ui[lang].nav.dataCode} →</a>
-              </div>`
-            : ""
-        }
       </div>
     `;
-
-    // Initialize citation boxes safely with textContent
-    const activeFormat = {};
-    DATA.publications.forEach((pub) => {
-      activeFormat[pub.id] = "apa";
-      const box = document.getElementById(`cite-box-${pub.id}`);
-      if (box) box.textContent = pub.apa;
-    });
-
-    // Citation drawer toggle
-    mount.querySelectorAll("[data-cite-toggle]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.citeToggle;
-        const drawer = document.getElementById(`cite-drawer-${id}`);
-        if (!drawer) return;
-        const willOpen = drawer.hidden;
-        drawer.hidden = !willOpen;
-        btn.setAttribute("aria-expanded", String(willOpen));
-      });
-    });
-
-    // APA / BibTeX switch
-    mount.querySelectorAll(".cite-tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        const id = tab.dataset.pub;
-        const fmt = tab.dataset.citeFormat;
-        const pub = DATA.publications.find((x) => x.id === id);
-        const box = document.getElementById(`cite-box-${id}`);
-        if (!pub || !box) return;
-
-        activeFormat[id] = fmt;
-        tab.parentElement.querySelectorAll(".cite-tab").forEach((b) => b.classList.remove("is-active"));
-        tab.classList.add("is-active");
-        box.textContent = fmt === "bibtex" ? pub.bibtex : pub.apa;
-        box.classList.toggle("is-bibtex", fmt === "bibtex");
-      });
-    });
-
-    // Copy citation button
-    mount.querySelectorAll("[data-copy-pub]").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const id = btn.dataset.copyPub;
-        const pub = DATA.publications.find((x) => x.id === id);
-        if (!pub) return;
-        const text = activeFormat[id] === "bibtex" ? pub.bibtex : pub.apa;
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {
-          const area = document.createElement("textarea");
-          area.value = text;
-          document.body.appendChild(area);
-          area.select();
-          document.execCommand("copy");
-          document.body.removeChild(area);
-        }
-        const original = t.copyBtn;
-        btn.textContent = t.copiedBtn;
-        setTimeout(() => {
-          btn.textContent = original;
-        }, 1600);
-      });
-    });
-
-    // Filter pills
-    mount.querySelectorAll(".filter-pill").forEach((pill) => {
-      pill.addEventListener("click", () => {
-        const filter = pill.dataset.filter;
-        mount.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("is-active"));
-        pill.classList.add("is-active");
-        mount.querySelectorAll(".paper-entry").forEach((entry) => {
-          entry.hidden = filter !== "all" && entry.dataset.category !== filter;
-        });
-      });
-    });
   }
 
   function renderDataCode(lang) {
@@ -403,43 +228,22 @@
                     <img src="${item.image}" alt="${item.imageAlt}" loading="lazy" />
                   </a>
 
-                  <div class="project-body">
-                    <p class="project-kicker">${item.kicker[lang]}</p>
-                    <h2 class="project-title">${item.title[lang]}</h2>
-                    <p class="project-desc">${item.summary[lang]}</p>
+                  <p class="project-kicker">${item.kicker[lang]}</p>
+                  <h2 class="project-title">${item.title[lang]}</h2>
+                  <p class="project-desc">${item.summary[lang]}</p>
 
-                    <div class="project-specs">
-                      ${item.specs
-                        .map(
-                          (row) => `
-                          <div class="spec-row">
-                            <span class="spec-key">${row.key[lang]}</span>
-                            <span class="spec-val">${row.val[lang]}</span>
-                          </div>
-                        `
-                        )
-                        .join("")}
-                    </div>
+                  <div class="project-spec-row project-spec-row--data">
+                    <span class="spec-key">${t.dataLabel}</span>
+                    <span class="spec-val">${item.data[lang]}</span>
+                  </div>
 
-                    ${
-                      item.methodNote
-                        ? `<div class="method-toggle-wrap">
-                            <button type="button" class="action-toggle" data-method-toggle="${item.id}" aria-expanded="false">
-                              ${t.methodBtn} ▾
-                            </button>
-                            <div class="method-note" id="method-note-${item.id}" hidden>${item.methodNote[lang]}</div>
-                          </div>`
-                        : ""
-                    }
+                  <div class="project-spec-row project-spec-row--access">
+                    <span class="spec-key">${t.accessLabel}</span>
+                    <span class="spec-val">${item.access[lang]}</span>
+                  </div>
 
-                    <a class="repo-bar" href="${item.url}" target="_blank" rel="noopener noreferrer">
-                      <span class="repo-bar-label">${item.barPath}</span>
-                      <span class="repo-bar-badge">${t.privateBadge} ↗</span>
-                    </a>
-
-                    <a class="project-cta" href="${item.url}" target="_blank" rel="noopener noreferrer">
-                      <span>${t.openApp}</span>
-                    </a>
+                  <div class="project-cta-wrap">
+                    <a class="project-cta-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">${t.openApp}</a>
                   </div>
                 </article>
               `
@@ -449,17 +253,6 @@
         </div>
       </section>
     `;
-
-    mount.querySelectorAll("[data-method-toggle]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = btn.dataset.methodToggle;
-        const panel = document.getElementById(`method-note-${id}`);
-        if (!panel) return;
-        const willOpen = panel.hidden;
-        panel.hidden = !willOpen;
-        btn.setAttribute("aria-expanded", String(willOpen));
-      });
-    });
   }
 
   function renderContact(lang) {
