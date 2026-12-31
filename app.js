@@ -123,6 +123,7 @@
 
     const state = chars.map((el) => ({
       el,
+      wordEl: el.closest(".name-word"),
       baseX: 0,
       baseY: 0,
       y: 0,
@@ -147,6 +148,7 @@
     }
 
     let isInside = false;
+    let activeWordEl = null;
     let mx = 0;
     let my = 0;
     let prevMx = null;
@@ -158,10 +160,10 @@
 
     function tick() {
       smoothVx *= 0.82;
-      const radius = Math.max(76, Math.min(115, heroName.clientWidth * 0.16));
-      let anyMoving = isInside;
+      const radius = Math.max(60, Math.min(92, heroName.clientWidth * 0.13));
+      let anyMoving = isInside && activeWordEl !== null;
 
-      // Find the single closest character under cursor for the crisp italic accent
+      // Find the single closest character inside the active word only
       let closestIdx = -1;
       let maxInf = 0;
       const influences = new Array(state.length);
@@ -169,11 +171,13 @@
 
       for (let i = 0; i < state.length; i++) {
         const dx = mx - state[i].baseX;
-        const dy = my - state[i].baseY;
-        const dist = Math.hypot(dx, dy);
-        const inf = isInside ? Math.exp(-(dist * dist) / (2 * radius * radius)) : 0;
-        influences[i] = inf;
         dxs[i] = dx;
+        if (!isInside || state[i].wordEl !== activeWordEl) {
+          influences[i] = 0;
+          continue;
+        }
+        const inf = Math.exp(-(dx * dx) / (2 * radius * radius));
+        influences[i] = inf;
         if (inf > maxInf) {
           maxInf = inf;
           closestIdx = i;
@@ -184,11 +188,11 @@
         const s = state[i];
         const inf = influences[i];
 
-        const targetY = -16 * inf;
-        const velocityTilt = Math.max(-10, Math.min(10, smoothVx * 0.45)) * inf;
-        const magneticTilt = Math.max(-5, Math.min(5, (-dxs[i] / radius) * 4.5)) * inf;
-        const targetRot = isInside ? velocityTilt + magneticTilt : 0;
-        const targetScale = 1 + 0.065 * inf;
+        const targetY = -13 * inf;
+        const velocityTilt = Math.max(-9, Math.min(9, smoothVx * 0.42)) * inf;
+        const magneticTilt = Math.max(-4.5, Math.min(4.5, (-dxs[i] / radius) * 4)) * inf;
+        const targetRot = inf > 0 ? velocityTilt + magneticTilt : 0;
+        const targetScale = 1 + 0.055 * inf;
 
         s.vy = (s.vy + (targetY - s.y) * stiffness) * damping;
         s.y += s.vy;
@@ -199,7 +203,7 @@
         s.vs = (s.vs + (targetScale - s.scale) * stiffness) * damping;
         s.scale += s.vs;
 
-        const isActiveItalic = isInside && i === closestIdx && maxInf > 0.42;
+        const isActiveItalic = inf > 0 && i === closestIdx && maxInf > 0.45;
         s.el.classList.toggle("is-italic", isActiveItalic);
 
         if (
@@ -239,6 +243,7 @@
       const rect = heroName.getBoundingClientRect();
       mx = e.clientX - rect.left;
       my = e.clientY - rect.top;
+      activeWordEl = e.target.closest(".name-word");
       if (prevMx !== null) {
         const vx = mx - prevMx;
         smoothVx = smoothVx * 0.55 + vx * 0.45;
@@ -250,6 +255,7 @@
 
     function onPointerLeave() {
       isInside = false;
+      activeWordEl = null;
       prevMx = null;
       ensureLoop();
     }
