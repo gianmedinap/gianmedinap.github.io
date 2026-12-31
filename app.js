@@ -99,13 +99,15 @@
   }
 
   function splitNameChars(text) {
-    return Array.from(text)
-      .map((ch) =>
-        ch === " "
-          ? `<span class="name-space" aria-hidden="true">&nbsp;</span>`
-          : `<span class="name-char" aria-hidden="true">${ch}</span>`
+    return text
+      .split(" ")
+      .map(
+        (word) =>
+          `<span class="name-word">${Array.from(word)
+            .map((ch) => `<span class="name-char" aria-hidden="true">${ch}</span>`)
+            .join("")}</span>`
       )
-      .join("");
+      .join(`<span class="name-space" aria-hidden="true">&nbsp;</span>`);
   }
 
   function initHeroNamePhysics(heroName) {
