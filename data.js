@@ -24,8 +24,7 @@ window.PORTFOLIO_DATA = {
       home: {
         eyebrow: "SOCIÓLOGO – PERÚ",
         description: [
-          "Profesional en sociología con experiencia en investigación y generación de evidencia para tomar decisiones informadas. Con interés en políticas públicas, innovación pública, estudios de la discapacidad y gobernanza.",
-          "Investigador y especialista en ciencia de datos. Estudio innovación pública, vulnerabilidad socioambiental, discapacidad y políticas sociales en el Perú."
+          "Profesional en sociología con experiencia en investigación y generación de evidencia para tomar decisiones informadas. Con interés en políticas públicas, innovación pública, estudios de la discapacidad y gobernanza."
         ],
         keywordsLabel: "TEMAS DE INTERÉS",
         keywords: [
@@ -63,8 +62,7 @@ window.PORTFOLIO_DATA = {
       home: {
         eyebrow: "SOCIOLOGIST – PERU",
         description: [
-          "Sociology professional with experience in research and generating evidence for informed decision-making. Interested in public policy, public innovation, disability studies, and governance.",
-          "Researcher and data science specialist. I study public innovation, socio-environmental vulnerability, disability, and social policy in Peru."
+          "Sociology professional with experience in research and generating evidence for informed decision-making. Interested in public policy, public innovation, disability studies, and governance."
         ],
         keywordsLabel: "AREAS OF INTEREST",
         keywords: [
