@@ -8,6 +8,7 @@
 
   const STORAGE_KEY = "gmp_portfolio_lang_v2";
   const page = document.body.dataset.page || "home";
+  let cleanupHeroPhysics = null;
 
   const ICONS = {
     linkedin: `<svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>`,
@@ -107,6 +108,162 @@
       .join("");
   }
 
+  function initHeroNamePhysics(heroName) {
+    if (cleanupHeroPhysics) {
+      cleanupHeroPhysics();
+      cleanupHeroPhysics = null;
+    }
+    if (!heroName) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const chars = Array.from(heroName.querySelectorAll(".name-char"));
+    if (!chars.length) return;
+
+    const state = chars.map((el) => ({
+      el,
+      baseX: 0,
+      baseY: 0,
+      y: 0,
+      vy: 0,
+      rot: 0,
+      vr: 0,
+      scale: 1,
+      vs: 0
+    }));
+
+    function measureBases() {
+      for (let i = 0; i < state.length; i++) {
+        const el = state[i].el;
+        state[i].baseX = el.offsetLeft + el.offsetWidth / 2;
+        state[i].baseY = el.offsetTop + el.offsetHeight / 2;
+      }
+    }
+
+    measureBases();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(measureBases);
+    }
+
+    let isInside = false;
+    let mx = 0;
+    let my = 0;
+    let prevMx = null;
+    let smoothVx = 0;
+    let rafId = null;
+
+    const stiffness = 0.14;
+    const damping = 0.72;
+
+    function tick() {
+      smoothVx *= 0.82;
+      const radius = Math.max(76, Math.min(115, heroName.clientWidth * 0.16));
+      let anyMoving = isInside;
+
+      // Find the single closest character under cursor for the crisp italic accent
+      let closestIdx = -1;
+      let maxInf = 0;
+      const influences = new Array(state.length);
+      const dxs = new Array(state.length);
+
+      for (let i = 0; i < state.length; i++) {
+        const dx = mx - state[i].baseX;
+        const dy = my - state[i].baseY;
+        const dist = Math.hypot(dx, dy);
+        const inf = isInside ? Math.exp(-(dist * dist) / (2 * radius * radius)) : 0;
+        influences[i] = inf;
+        dxs[i] = dx;
+        if (inf > maxInf) {
+          maxInf = inf;
+          closestIdx = i;
+        }
+      }
+
+      for (let i = 0; i < state.length; i++) {
+        const s = state[i];
+        const inf = influences[i];
+
+        const targetY = -16 * inf;
+        const velocityTilt = Math.max(-10, Math.min(10, smoothVx * 0.45)) * inf;
+        const magneticTilt = Math.max(-5, Math.min(5, (-dxs[i] / radius) * 4.5)) * inf;
+        const targetRot = isInside ? velocityTilt + magneticTilt : 0;
+        const targetScale = 1 + 0.065 * inf;
+
+        s.vy = (s.vy + (targetY - s.y) * stiffness) * damping;
+        s.y += s.vy;
+
+        s.vr = (s.vr + (targetRot - s.rot) * stiffness) * damping;
+        s.rot += s.vr;
+
+        s.vs = (s.vs + (targetScale - s.scale) * stiffness) * damping;
+        s.scale += s.vs;
+
+        const isActiveItalic = isInside && i === closestIdx && maxInf > 0.42;
+        s.el.classList.toggle("is-italic", isActiveItalic);
+
+        if (
+          Math.abs(s.y) > 0.04 ||
+          Math.abs(s.vy) > 0.04 ||
+          Math.abs(s.rot) > 0.04 ||
+          Math.abs(s.vr) > 0.04 ||
+          Math.abs(s.scale - 1) > 0.001
+        ) {
+          anyMoving = true;
+          s.el.style.transform = `translate3d(0, ${s.y.toFixed(2)}px, 0) rotate(${s.rot.toFixed(2)}deg) scale(${s.scale.toFixed(3)})`;
+        } else {
+          s.y = 0;
+          s.vy = 0;
+          s.rot = 0;
+          s.vr = 0;
+          s.scale = 1;
+          s.vs = 0;
+          s.el.style.transform = "";
+        }
+      }
+
+      if (anyMoving) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function ensureLoop() {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    function onPointerMove(e) {
+      const rect = heroName.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+      if (prevMx !== null) {
+        const vx = mx - prevMx;
+        smoothVx = smoothVx * 0.55 + vx * 0.45;
+      }
+      prevMx = mx;
+      isInside = true;
+      ensureLoop();
+    }
+
+    function onPointerLeave() {
+      isInside = false;
+      prevMx = null;
+      ensureLoop();
+    }
+
+    heroName.addEventListener("pointermove", onPointerMove);
+    heroName.addEventListener("pointerleave", onPointerLeave);
+    window.addEventListener("resize", measureBases);
+
+    cleanupHeroPhysics = () => {
+      heroName.removeEventListener("pointermove", onPointerMove);
+      heroName.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("resize", measureBases);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }
+
   function renderHome(lang) {
     const mount = document.getElementById("page-content");
     if (!mount) return;
@@ -149,6 +306,8 @@
         </div>
       </section>
     `;
+
+    initHeroNamePhysics(mount.querySelector(".hero-name"));
   }
 
   function renderResearch(lang) {

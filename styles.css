@@ -268,14 +268,17 @@ main {
 }
 
 .hero-name {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-display);
   font-size: clamp(3.6rem, 8vw, 6.8rem);
   font-weight: 400;
-  line-height: 0.95;
+  line-height: 0.96;
   letter-spacing: -0.03em;
   margin: 0;
   color: var(--ink);
   cursor: default;
+  user-select: none;
 }
 
 .hero-name-line {
@@ -284,23 +287,18 @@ main {
 
 .name-char {
   display: inline-block;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease;
+  transform-origin: center 75%;
   will-change: transform;
+  transition: color 220ms ease;
+}
+
+.name-char.is-italic {
+  font-style: italic;
 }
 
 .name-space {
   display: inline-block;
   width: 0.24em;
-}
-
-.name-char:hover {
-  transform: translateY(-7px);
-  color: #555555;
-}
-
-.name-char:hover + .name-char,
-.name-char:has(+ .name-char:hover) {
-  transform: translateY(-2.5px);
 }
 
 .hero-description {
