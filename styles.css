@@ -1,10 +1,10 @@
 /* ==========================================================================
    Gian Medina Palpa — Academic & Data Science Portfolio
    Typography System:
-   - Display / Main Title: Bricolage Grotesque (warm, modern neo-grotesque)
-   - Titles & Bento Cards: Outfit (clean, friendly geometric sans)
-   - Body / Content:       Manrope (airy, legible modern humanist sans)
-   - Metadata / Labels:    JetBrains Mono (crisp uppercase labels)
+   - Display / Main Title: Space Grotesk (sleek modern architectural sans)
+   - Titles & Subtitles:   Sora (crisp contemporary geometric sans)
+   - Body / Content:       Plus Jakarta Sans (clean modern readability)
+   - Metadata & Boxes:     JetBrains Mono (minimalist technical monospace)
    ========================================================================== */
 
 :root {
@@ -18,9 +18,9 @@
   --accent-bg: #111111;
   --accent-ink: #ffffff;
 
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --container: 1140px;
@@ -269,17 +269,61 @@ main {
 }
 
 .hero-name {
+  position: relative;
+  display: inline-block;
   font-family: var(--font-display);
-  font-size: clamp(3.3rem, 7.2vw, 6.1rem);
+  font-size: clamp(3.3rem, 7.2vw, 6rem);
   font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   margin: 0;
-  color: var(--ink);
+  padding-bottom: 14px;
+  cursor: default;
+  background: linear-gradient(
+    105deg,
+    #0f0f0f 0%,
+    #0f0f0f 40%,
+    #787878 50%,
+    #0f0f0f 60%,
+    #0f0f0f 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-position 750ms cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--rule-strong);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-name span {
   display: block;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-name:hover {
+  background-position: 0% 0;
+  letter-spacing: -0.03em;
+}
+
+.hero-name:hover::after {
+  transform: scaleX(1);
+}
+
+.hero-name:hover span:last-child {
+  transform: translateX(8px);
 }
 
 .hero-description {
@@ -323,12 +367,12 @@ main {
   margin: 0 0 14px;
 }
 
-/* Bento Grid of Large Rounded Boxes */
+/* Minimalist Architectural Bento Grid (Matches "Abrir tablero" aesthetic) */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: minmax(76px, auto);
-  gap: 12px;
+  grid-auto-rows: minmax(72px, auto);
+  gap: 10px;
   width: 100%;
 }
 
@@ -337,36 +381,35 @@ main {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px 22px;
-  border-radius: 16px;
-  background: linear-gradient(145deg, #f8f8f9 0%, #f1f1f3 100%);
-  border: 1px solid rgba(15, 15, 15, 0.11);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 10px rgba(0, 0, 0, 0.03);
-  font-family: var(--font-heading);
-  font-size: clamp(1.02rem, 1.45vw, 1.2rem);
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  padding: 18px 20px;
+  border-radius: 0;
+  background: var(--bg);
+  border: 1px solid #d4d4d4;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink);
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease, background 240ms ease;
+  cursor: default;
+  transition: border-color 300ms ease, background-color 300ms ease;
 }
 
 .bento-box:hover {
-  transform: translateY(-2px);
-  border-color: rgba(15, 15, 15, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 8px 20px rgba(0, 0, 0, 0.06);
-  background: linear-gradient(145deg, #ffffff 0%, #f3f3f5 100%);
+  border-color: var(--rule-strong);
+  background: var(--surface);
 }
 
 .bento-box--tall {
   grid-row: span 2;
-  min-height: 164px;
-  font-size: clamp(1.16rem, 1.7vw, 1.38rem);
+  min-height: 154px;
+  font-size: 0.84rem;
 }
 
 .bento-box--wide {
   grid-column: span 2;
-  min-height: 74px;
+  min-height: 68px;
 }
 
 /* ==========================================================================
