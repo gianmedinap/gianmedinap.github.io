@@ -29,13 +29,11 @@ window.PORTFOLIO_DATA = {
         ],
         keywordsLabel: "TEMAS DE INTERÉS",
         keywords: [
-          { label: "Políticas públicas", layout: "tall" },
+          { label: "Políticas públicas", layout: "normal" },
           { label: "Innovación pública", layout: "normal" },
-          { label: "Ciencia de datos", layout: "normal" },
-          { label: "Estudios de la discapacidad", layout: "wide" },
+          { label: "Data Analyst", layout: "normal" },
           { label: "Gobernanza", layout: "normal" },
-          { label: "Políticas sociales", layout: "normal" },
-          { label: "Vulnerabilidad socioambiental", layout: "wide" }
+          { label: "Estudios de la discapacidad", layout: "wide" }
         ]
       },
       research: {
@@ -70,13 +68,11 @@ window.PORTFOLIO_DATA = {
         ],
         keywordsLabel: "AREAS OF INTEREST",
         keywords: [
-          { label: "Public Policy", layout: "tall" },
+          { label: "Public Policy", layout: "normal" },
           { label: "Public Innovation", layout: "normal" },
-          { label: "Data Science", layout: "normal" },
-          { label: "Disability Studies", layout: "wide" },
+          { label: "Data Analyst", layout: "normal" },
           { label: "Governance", layout: "normal" },
-          { label: "Social Policy", layout: "normal" },
-          { label: "Socio-environmental Vulnerability", layout: "wide" }
+          { label: "Disability Studies", layout: "wide" }
         ]
       },
       research: {

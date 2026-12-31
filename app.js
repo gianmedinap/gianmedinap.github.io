@@ -97,6 +97,16 @@
     `;
   }
 
+  function splitNameChars(text) {
+    return Array.from(text)
+      .map((ch) =>
+        ch === " "
+          ? `<span class="name-space" aria-hidden="true">&nbsp;</span>`
+          : `<span class="name-char" aria-hidden="true">${ch}</span>`
+      )
+      .join("");
+  }
+
   function renderHome(lang) {
     const mount = document.getElementById("page-content");
     if (!mount) return;
@@ -109,9 +119,9 @@
 
           <div class="hero-layout">
             <div class="hero-main">
-              <h1 class="hero-name">
-                <span>${DATA.profile.firstName}</span>
-                <span>${DATA.profile.lastName}</span>
+              <h1 class="hero-name" aria-label="${DATA.profile.brand}">
+                <span class="hero-name-line">${splitNameChars(DATA.profile.firstName)}</span>
+                <span class="hero-name-line">${splitNameChars(DATA.profile.lastName)}</span>
               </h1>
 
               <div class="hero-description">
