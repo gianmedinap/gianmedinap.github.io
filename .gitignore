@@ -1,0 +1,32 @@
+# Private folders & personal drafts (never uploaded to GitHub)
+private/
+drafts/
+notes/
+local/
+
+# Environment variables, tokens & credentials
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*token*
+*credentials*
+
+# Raw local datasets & office drafts
+*.xlsx
+*.xls
+*.csv
+*.docx
+*.doc
+*.pptx
+*.zip
+
+# Editor & OS system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
