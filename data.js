@@ -11,71 +11,15 @@ window.PORTFOLIO_DATA = {
     linkedin: "https://www.linkedin.com/in/gianmedinapalpa/",
     linkedinLabel: "linkedin.com/in/gianmedinapalpa",
     github: "https://github.com/gianmedinap/",
-    githubLabel: "github.com/gianmedinap",
-    // Optional: fill these in whenever ready (leave "" to hide automatically)
-    email: "",
-    orcid: ""
+    githubLabel: "github.com/gianmedinap"
   },
 
   ui: {
-    en: {
-      nav: {
-        home: "Home",
-        research: "Research",
-        dataCode: "Data & Code",
-        contact: "Contact"
-      },
-      home: {
-        eyebrow: "SOCIOLOGIST – PERU",
-        description: [
-          "Sociology professional with experience in research and generating evidence for informed decision-making. Interested in public policy, public innovation, disability studies, and governance.",
-          "Researcher and data science specialist. I study public innovation, socio-environmental vulnerability, disability, and social policy in Peru."
-        ],
-        keywordsLabel: "AREAS OF INTEREST",
-        keywords: [
-          "Public Policy",
-          "Public Innovation",
-          "Disability Studies",
-          "Governance",
-          "Data Science",
-          "Socio-environmental Vulnerability",
-          "Social Policy",
-          "Social Research"
-        ],
-        ctaPrimary: "See research →",
-        ctaSecondary: "Data & Code"
-      },
-      research: {
-        title: "Research",
-        filterAll: "All",
-        approachLabel: "APPROACH",
-        openLink: "View document →"
-      },
-      dataCode: {
-        title: "Data & Code",
-        subtitle: "Interactive public dashboards and territorial vulnerability indices built with official administrative and satellite datasets.",
-        dataLabel: "DATA",
-        accessLabel: "ACCESS",
-        openApp: "Open dashboard →"
-      },
-      contact: {
-        title: "Contact",
-        subtitle: "Open to academic collaborations, applied data science projects, and public policy research.",
-        lead: "Interested in collaborating on empirical research, public-sector data visualization, or socio-environmental analysis?",
-        note: "Reach out via LinkedIn or explore my technical profile on GitHub. Both interactive dashboards remain publicly accessible via Vercel.",
-        emailPlaceholder: "Add your email in data.js"
-      },
-      footer: {
-        rights: "Gian Medina Palpa"
-      }
-    },
-
     es: {
       nav: {
         home: "Inicio",
         research: "Investigación",
-        dataCode: "Datos y Código",
-        contact: "Contacto"
+        dataCode: "Datos y Código"
       },
       home: {
         eyebrow: "SOCIÓLOGO – PERÚ",
@@ -85,17 +29,14 @@ window.PORTFOLIO_DATA = {
         ],
         keywordsLabel: "TEMAS DE INTERÉS",
         keywords: [
-          "Políticas públicas",
-          "Innovación pública",
-          "Estudios de la discapacidad",
-          "Gobernanza",
-          "Ciencia de datos",
-          "Vulnerabilidad socioambiental",
-          "Políticas sociales",
-          "Investigación social"
-        ],
-        ctaPrimary: "Ver investigación →",
-        ctaSecondary: "Datos y Código"
+          { label: "Políticas públicas", layout: "tall" },
+          { label: "Innovación pública", layout: "normal" },
+          { label: "Ciencia de datos", layout: "normal" },
+          { label: "Estudios de la discapacidad", layout: "wide" },
+          { label: "Gobernanza", layout: "normal" },
+          { label: "Políticas sociales", layout: "normal" },
+          { label: "Vulnerabilidad socioambiental", layout: "wide" }
+        ]
       },
       research: {
         title: "Investigación",
@@ -110,12 +51,46 @@ window.PORTFOLIO_DATA = {
         accessLabel: "ACCESO",
         openApp: "Abrir tablero →"
       },
-      contact: {
-        title: "Contacto",
-        subtitle: "Disponible para colaboraciones académicas, proyectos de ciencia de datos aplicada e investigación en políticas públicas.",
-        lead: "¿Buscas colaborar en investigación empírica, visualización de datos para el sector público o análisis socioambiental?",
-        note: "Puedes escribirme por LinkedIn o revisar mi perfil en GitHub. Los tableros interactivos están publicados de acceso abierto en Vercel.",
-        emailPlaceholder: "Agrega tu correo en data.js"
+      footer: {
+        rights: "Gian Medina Palpa"
+      }
+    },
+
+    en: {
+      nav: {
+        home: "Home",
+        research: "Research",
+        dataCode: "Data & Code"
+      },
+      home: {
+        eyebrow: "SOCIOLOGIST – PERU",
+        description: [
+          "Sociology professional with experience in research and generating evidence for informed decision-making. Interested in public policy, public innovation, disability studies, and governance.",
+          "Researcher and data science specialist. I study public innovation, socio-environmental vulnerability, disability, and social policy in Peru."
+        ],
+        keywordsLabel: "AREAS OF INTEREST",
+        keywords: [
+          { label: "Public Policy", layout: "tall" },
+          { label: "Public Innovation", layout: "normal" },
+          { label: "Data Science", layout: "normal" },
+          { label: "Disability Studies", layout: "wide" },
+          { label: "Governance", layout: "normal" },
+          { label: "Social Policy", layout: "normal" },
+          { label: "Socio-environmental Vulnerability", layout: "wide" }
+        ]
+      },
+      research: {
+        title: "Research",
+        filterAll: "All",
+        approachLabel: "APPROACH",
+        openLink: "View document →"
+      },
+      dataCode: {
+        title: "Data & Code",
+        subtitle: "Interactive public dashboards and territorial vulnerability indices built with official administrative and satellite datasets.",
+        dataLabel: "DATA",
+        accessLabel: "ACCESS",
+        openApp: "Open dashboard →"
       },
       footer: {
         rights: "Gian Medina Palpa"

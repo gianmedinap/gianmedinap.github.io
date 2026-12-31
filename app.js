@@ -6,7 +6,7 @@
   const DATA = window.PORTFOLIO_DATA;
   if (!DATA) return;
 
-  const STORAGE_KEY = "gmp_portfolio_lang";
+  const STORAGE_KEY = "gmp_portfolio_lang_v2";
   const page = document.body.dataset.page || "home";
 
   const ICONS = {
@@ -16,7 +16,7 @@
 
   function getLang() {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "es") return saved;
+    if (saved === "es" || saved === "en") return saved;
     return "es";
   }
 
@@ -34,8 +34,7 @@
     const links = [
       { id: "home", href: "index.html", label: t.home },
       { id: "research", href: "research.html", label: t.research },
-      { id: "data-code", href: "data-code.html", label: t.dataCode },
-      { id: "contact", href: "contact.html", label: t.contact }
+      { id: "data-code", href: "data-code.html", label: t.dataCode }
     ];
 
     mount.innerHTML = `
@@ -54,9 +53,9 @@
               .join("")}
           </nav>
           <div class="lang-toggle" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn ${lang === "en" ? "is-active" : ""}" data-lang="en">EN</button>
-            <span class="lang-sep">/</span>
             <button type="button" class="lang-btn ${lang === "es" ? "is-active" : ""}" data-lang="es">ES</button>
+            <span class="lang-sep">/</span>
+            <button type="button" class="lang-btn ${lang === "en" ? "is-active" : ""}" data-lang="en">EN</button>
           </div>
         </div>
       </div>
@@ -107,31 +106,35 @@
       <section class="hero">
         <div class="container">
           <p class="eyebrow">${t.eyebrow}</p>
-          <h1 class="hero-name">
-            <span>${DATA.profile.firstName}</span>
-            <span>${DATA.profile.lastName}</span>
-          </h1>
 
-          <div class="hero-columns">
-            <div class="hero-description">
-              ${t.description
-                .map(
-                  (paragraph, index) =>
-                    `<p class="${index === 0 ? "hero-lead" : "hero-sublead"}">${paragraph}</p>`
-                )
-                .join("")}
+          <div class="hero-layout">
+            <div class="hero-main">
+              <h1 class="hero-name">
+                <span>${DATA.profile.firstName}</span>
+                <span>${DATA.profile.lastName}</span>
+              </h1>
+
+              <div class="hero-description">
+                ${t.description
+                  .map(
+                    (paragraph, index) =>
+                      `<p class="${index === 0 ? "hero-lead" : "hero-sublead"}">${paragraph}</p>`
+                  )
+                  .join("")}
+              </div>
             </div>
 
-            <div class="hero-side">
+            <aside class="hero-side" aria-label="${t.keywordsLabel}">
               <p class="keywords-label">${t.keywordsLabel}</p>
-              <div class="keyword-boxes">
-                ${t.keywords.map((kw) => `<span class="keyword-box">${kw}</span>`).join("")}
+              <div class="bento-grid">
+                ${t.keywords
+                  .map(
+                    (kw) =>
+                      `<div class="bento-box bento-box--${kw.layout}"><span>${kw.label}</span></div>`
+                  )
+                  .join("")}
               </div>
-              <div class="btn-row">
-                <a class="pill-btn pill-btn--primary" href="research.html">${t.ctaPrimary}</a>
-                <a class="pill-btn pill-btn--outline" href="data-code.html">${t.ctaSecondary}</a>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -243,7 +246,9 @@
                   </div>
 
                   <div class="project-cta-wrap">
-                    <a class="project-cta-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">${t.openApp}</a>
+                    <a class="project-cta-btn" href="${item.url}" target="_blank" rel="noopener noreferrer">
+                      <span>${t.openApp}</span>
+                    </a>
                   </div>
                 </article>
               `
@@ -255,76 +260,11 @@
     `;
   }
 
-  function renderContact(lang) {
-    const mount = document.getElementById("page-content");
-    if (!mount) return;
-    const t = DATA.ui[lang].contact;
-    const p = DATA.profile;
-
-    mount.innerHTML = `
-      <section class="page-header">
-        <div class="container">
-          <div class="page-title-row">
-            <h1 class="page-title">${t.title}</h1>
-            <p class="page-subtitle">${t.subtitle}</p>
-          </div>
-        </div>
-      </section>
-
-      <div class="container">
-        <hr class="rule-strong" />
-      </div>
-
-      <section class="contact-section">
-        <div class="container contact-grid">
-          <div>
-            <p class="contact-lead">${t.lead}</p>
-            <p class="contact-note">${t.note}</p>
-          </div>
-
-          <div class="contact-ledger">
-            <a class="contact-row" href="${p.linkedin}" target="_blank" rel="noopener noreferrer">
-              <span class="contact-label">LINKEDIN</span>
-              <span class="contact-value">${p.linkedinLabel} ↗</span>
-            </a>
-
-            <a class="contact-row" href="${p.github}" target="_blank" rel="noopener noreferrer">
-              <span class="contact-label">GITHUB</span>
-              <span class="contact-value">${p.githubLabel} ↗</span>
-            </a>
-
-            ${
-              p.email
-                ? `<a class="contact-row" href="mailto:${p.email}">
-                    <span class="contact-label">EMAIL</span>
-                    <span class="contact-value">${p.email} ↗</span>
-                  </a>`
-                : `<div class="contact-row">
-                    <span class="contact-label">EMAIL</span>
-                    <span class="contact-value is-placeholder">${t.emailPlaceholder}</span>
-                  </div>`
-            }
-
-            ${
-              p.orcid
-                ? `<a class="contact-row" href="${p.orcid}" target="_blank" rel="noopener noreferrer">
-                    <span class="contact-label">ORCID</span>
-                    <span class="contact-value">${p.orcid.replace(/^https?:\/\//, "")} ↗</span>
-                  </a>`
-                : ""
-            }
-          </div>
-        </div>
-      </section>
-    `;
-  }
-
   function renderAll(lang) {
     renderHeader(lang);
     if (page === "home") renderHome(lang);
     else if (page === "research") renderResearch(lang);
     else if (page === "data-code") renderDataCode(lang);
-    else if (page === "contact") renderContact(lang);
     renderFooter(lang);
   }
 
